@@ -221,6 +221,24 @@
       font-weight: 600;
       letter-spacing: 0.06em;
     }
+
+    .eol-notice.is-retired {
+      margin-top: 20vh;
+      border-color: rgba(239, 68, 68, 0.8);
+      border-left-color: #ef4444;
+      animation: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(239, 68, 68, 0.25);
+    }
+
+    .eol-notice.is-retired .eol-badge {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .eol-notice.is-retired .eol-badge::before {
+      background: #ffffff;
+      animation: none;
+    }
   </style>
 </head>
 <body>
@@ -238,7 +256,7 @@
         <span class="eol-badge">Cutepie's</span>
         <span class="eol-title">Process cutie's, I will unpublish the live URL for this app 😁</span>
       </div>
-      <p class="eol-text">I message si CUTIE-Jessie😉 para sa bag-o na link, tua na didto giusa ang sa tetra cip and volume computation, fst volume correction ug GV calculator during line start-up. Arigatenksss! </p>
+      <p class="eol-text">I message si CUTIE-Jessie🫶 para sa bag-o na link, tua na didto giusa ang sa tetra cip and volume computation, fst volume correction ug GV calculator during line start-up. Arigatenksss! </p>
       <div class="eol-countdown" id="eolCountdown">
         <span class="eol-countdown-label">Time left</span>
         <span id="eolTimer">--d --h --m --s</span>
@@ -460,10 +478,25 @@ T595,34000,0`;
 
       const pad = (n) => String(n).padStart(2, '0');
 
+      const triggerShutdown = () => {
+        timerEl.textContent = '00d 00h 00m 00s';
+        const card = document.querySelector('.card');
+        if (card) card.style.display = 'none';
+
+        const notice = document.getElementById('eolNotice');
+        if (notice) {
+          notice.classList.add('is-retired');
+          const badge = notice.querySelector('.eol-badge');
+          const title = notice.querySelector('.eol-title');
+          if (badge) badge.textContent = 'OFFLINE';
+          if (title) title.textContent = 'Kani nga app kay gi-offline na. Gamita ang bag-o!';
+        }
+      };
+
       const updateCountdown = () => {
         const diff = SHUTDOWN_DATE - Date.now();
         if (diff <= 0) {
-          timerEl.textContent = '00d 00h 00m 00s';
+          triggerShutdown();
           return false;
         }
 
