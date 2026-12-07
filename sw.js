@@ -1,4 +1,4 @@
-const CACHE_NAME = "tank-calc-v30";
+const CACHE_NAME = "tank-calc-v31";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./bg.jpg", "./icon.png"];
 
 self.addEventListener("install", (e) => {
